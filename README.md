@@ -11,10 +11,10 @@ Company website for **Shariff Solutions** and its ResolveAI products.
 Open `index.html` directly, or `python3 -m http.server 8000` in this folder. No build step, no dependencies. Mobile-first responsive design.
 
 ## Notes / honesty
-- Contact form is a mock: leads are stored in browser `localStorage` only. Wire to a backend/form service before launch.
-- WhatsApp CTA uses a placeholder: set `WHATSAPP_NUMBER` in `app.js`.
+- Contact form opens WhatsApp to Shariff Solutions (+91 99865 58406) with the lead details prefilled; nothing is submitted until the visitor presses Send in WhatsApp. If the popup is blocked, an honest tappable fallback link is shown.
+- Design: deep green + gold premium theme, sample job-tracking card in the hero (fictional data, labelled as sample).
 - Pricing shown with 1-month free trial offer; no client logos/testimonials claimed.
 - SEO: meta description, Open Graph, Twitter card, canonical, JSON-LD Organization schema. Update canonical/OG URL when a custom domain is connected.
 
 ## Tests
-`node tests/test_logic.js` — SEO, products/demo links, integrations, pricing, FAQ, form validation, WhatsApp link safety.
+`node tests/test_logic.js` — SEO, products/demo links, integrations, pricing, FAQ, form validation, WhatsApp lead message, tracking card, floating-button mobile fix.
