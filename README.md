@@ -12,9 +12,12 @@ Open `index.html` directly, or `python3 -m http.server 8000` in this folder. No 
 
 ## Notes / honesty
 - Contact form opens WhatsApp to Shariff Solutions (+91 99865 58406) with the lead details prefilled; nothing is submitted until the visitor presses Send in WhatsApp. If the popup is blocked, an honest tappable fallback link is shown.
-- Design: deep green + gold premium theme, sample job-tracking card in the hero (fictional data, labelled as sample).
+- Design: white / red / slate logo-matched premium theme, sample job-tracking card in the hero (fictional data, labelled as sample).
 - Pricing shown with 1-month free trial offer; no client logos/testimonials claimed.
 - SEO: meta description, Open Graph, Twitter card, canonical, JSON-LD Organization schema. Update canonical/OG URL when a custom domain is connected.
 
 ## Tests
 `node tests/test_logic.js` — SEO, products/demo links, integrations, pricing, FAQ, form validation, WhatsApp lead message, tracking card, floating-button mobile fix.
+
+
+Logo: `assets/logo.jpg` / `assets/logo.png` (tight crop of supplied Shariff Solutions logo), used in nav, hero and footer.
