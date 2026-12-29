@@ -37,10 +37,15 @@ t("lead validation", () => {
   assert.deepStrictEqual(validateLead({ name: "A B", business: "Shop", phone: "+91 99999 99999" }), []);
   assert(validateLead({ name: "", business: "", phone: "123" }).length === 3);
 });
-t("green gold premium redesign + clearer headline", () => {
-  assert(css.includes("#06281e")); assert(css.includes("#c9a227"));
+t("logo red slate redesign + clearer headline", () => {
+  assert(css.includes("#d90429")); assert(css.includes("#5b6575"));
   assert(html.includes("Support that follows through"));
-  assert(html.includes('content="#06281e"'));
+  assert(html.includes('content="#ffffff"'));
+  assert((html.match(/assets\/logo\.jpg/g) || []).length >= 3);
+  assert(css.includes("skewX(-8deg)")); assert(/font-style:italic/.test(css));
+  const fs2 = require("fs");
+  assert(fs2.existsSync(__dirname + "/../assets/logo.jpg"));
+  assert(fs2.existsSync(__dirname + "/../assets/logo.png"));
 });
 t("sample job tracking card hero", () => {
   assert(html.includes("tracking-card")); assert(html.includes("Sample live jobs"));
