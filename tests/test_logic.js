@@ -39,7 +39,7 @@ t("lead validation", () => {
 });
 t("logo red slate redesign + clearer headline", () => {
   assert(css.includes("#d90429")); assert(css.includes("#5b6575"));
-  assert(html.includes("Support that follows through"));
+  assert(html.includes("We handle everything after"));
   assert(html.includes('content="#ffffff"'));
   assert((html.match(/assets\/logo\.jpg/g) || []).length >= 3);
   assert(css.includes("skewX(-8deg)")); assert(/font-style:italic/.test(css));
@@ -48,14 +48,24 @@ t("logo red slate redesign + clearer headline", () => {
   assert(fs2.existsSync(__dirname + "/../assets/logo.png"));
 });
 t("sample job tracking card hero", () => {
-  assert(html.includes("tracking-card")); assert(html.includes("Sample live jobs"));
+  assert(html.includes("tracking-card")); assert(html.includes("Sample AfterSales job"));
   assert(/TV installation/.test(html)); assert(/Technician assigned/.test(html));
-  assert(/VPN not connecting/.test(html)); assert(/Sample data/.test(html));
+  assert(/Service complaint/.test(html)); assert(/Sample data/.test(html));
 });
 t("floating button mobile overlap fix", () => {
   assert(css.includes("env(safe-area-inset-bottom)"));
   assert(css.includes(".fab.hidden"));
   const app = fs.readFileSync(__dirname + "/../app.js", "utf8");
   assert(app.includes("IntersectionObserver"));
+});
+
+t("aftersales hero / first product ordering", () => {
+  assert(html.indexOf("resolveai-aftersales-demo") < html.indexOf("ai-helpdesk-demo"), "hero CTA AfterSales first");
+  assert(html.indexOf("<h3>ResolveAI AfterSales</h3>") < html.indexOf("<h3>ResolveAI Helpdesk</h3>"), "product card order");
+  assert(html.indexOf("<h3>🛋️ AfterSales</h3>") < html.indexOf("<h3>🎧 Helpdesk</h3>"), "how-it-works order");
+  assert(html.includes('<article class="card accent"><p class="badge">Start here</p><h3>AfterSales Store</h3>'), "pricing featured");
+  assert(html.indexOf("AfterSales Store") < html.indexOf("Helpdesk SMB"));
+  assert(/<title>[^<]*ResolveAI AfterSales/.test(html));
+  assert(html.includes('id="helpdesk"')); assert(/Also available/.test(html));
 });
 console.log(n + "/" + n + " tests pass");
